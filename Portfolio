@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My 3D Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap');
+
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {
+      font-family: 'Orbitron', sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    header {
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      background: linear-gradient(135deg, #0a0a0a, #141414, #1a1a1a);
+      background-size:400% 400%;
+      animation: bgMove 15s infinite alternate;
+    }
+    @keyframes bgMove {
+      0%{background-position:0% 50%;}
+      100%{background-position:100% 50%;}
+    }
+    header h1 {
+      font-size:4rem;
+      color:#00fff2;
+      text-shadow:0 0 15px #00fff2;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from {text-shadow:0 0 5px #00fff2;}
+      to {text-shadow:0 0 25px #00fff2, 0 0 50px #00fff2;}
+    }
+    header p {
+      margin-top:15px;
+      font-size:1.2rem;
+      color:#aaa;
+      letter-spacing:2px;
+    }
+    section {
+      padding:60px 10%;
+    }
+    .gallery {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+      gap:20px;
+    }
+    .gallery img {
+      width:100%;
+      border-radius:15px;
+      transition: transform .4s, box-shadow .4s;
+      cursor:pointer;
+    }
+    .gallery img:hover {
+      transform:scale(1.05) rotate3d(1,1,0,10deg);
+      box-shadow:0 0 20px #00fff2;
+    }
+    .about {
+      text-align:center;
+    }
+    .about h2, .contact h2 {
+      font-size:2.5rem;
+      margin-bottom:20px;
+      color:#00fff2;
+      text-shadow:0 0 10px #00fff2;
+    }
+    .about p {
+      max-width:700px;
+      margin:auto;
+      font-size:1.1rem;
+      color:#ccc;
+      line-height:1.6;
+    }
+    .contact {
+      text-align:center;
+    }
+    .btn {
+      display:inline-block;
+      margin:10px;
+      padding:12px 25px;
+      border:2px solid #00fff2;
+      border-radius:25px;
+      color:#00fff2;
+      text-decoration:none;
+      transition: all .3s;
+    }
+    .btn:hover {
+      background:#00fff2;
+      color:#000;
+      box-shadow:0 0 20px #00fff2;
+    }
+    /* Lightbox */
+    .lightbox {
+      display:none;
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background:rgba(0,0,0,0.9);
+      justify-content:center;
+      align-items:center;
+      z-index:1000;
+    }
+    .lightbox img {
+      max-width:90%;
+      max-height:80%;
+      border-radius:10px;
+      box-shadow:0 0 20px #00fff2;
+    }
+    .lightbox:target {
+      display:flex;
+    }
+    .close {
+      position:absolute;
+      top:20px; right:40px;
+      font-size:2rem;
+      color:#fff;
+      text-decoration:none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Hello, I'm Shubham</h1>
+    <p>3D Animator | Storyteller | DreamPulse Studios</p>
+  </header>
+
+  <section class="gallery" id="work">
+    <a href="#img1"><img src="https://placehold.co/600x400" alt="Project 1"></a>
+    <a href="#img2"><img src="https://placehold.co/600x400" alt="Project 2"></a>
+    <a href="#img3"><img src="https://placehold.co/600x400" alt="Project 3"></a>
+    <a href="#img4"><img src="https://placehold.co/600x400" alt="Project 4"></a>
+  </section>
+
+  <!-- Lightbox images -->
+  <div class="lightbox" id="img1">
+    <a href="#" class="close">&times;</a>
+    <img src="https://placehold.co/1200x800" alt="">
+  </div>
+  <div class="lightbox" id="img2">
+    <a href="#" class="close">&times;</a>
+    <img src="https://placehold.co/1200x800" alt="">
+  </div>
+  <div class="lightbox" id="img3">
+    <a href="#" class="close">&times;</a>
+    <img src="https://placehold.co/1200x800" alt="">
+  </div>
+  <div class="lightbox" id="img4">
+    <a href="#" class="close">&times;</a>
+    <img src="https://placehold.co/1200x800" alt="">
+  </div>
+
+  <section class="about" id="about">
+    <h2>About Me</h2>
+    <p>
+      I’m a passionate 3D Animator who loves bringing characters, worlds, and stories to life. 
+      My goal is to create animations that inspire, entertain, and push boundaries. 
+      Welcome to my portfolio!
+    </p>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Contact</h2>
+    <a href="mailto:yourmail@gmail.com" class="btn">Email Me</a>
+    <a href="https://www.instagram.com/" class="btn">Instagram</a>
+    <a href="https://www.artstation.com/" class="btn">ArtStation</a>
+  </section>
+
+</body>
+</html>
